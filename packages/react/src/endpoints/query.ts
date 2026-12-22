@@ -1,0 +1,35 @@
+import type { QueryKey } from "@tanstack/react-query";
+import type { BrazierClient, BrazierResponse } from "@brazier/client";
+
+/**
+ * Query key dependent on the endpoint's parameters
+ */
+export type BrazierEndpointQueryKey<TParams> = QueryKey | ((params: TParams) => QueryKey);
+
+export interface BrazierQueryDefinitionOptions<TParams, TData> {
+    /**
+     * Cache key, or a function that derives it from endpoint parameters.
+     */
+    queryKey: BrazierEndpointQueryKey<TParams>;
+    /**
+     * Request implementation shared by all consumers of this endpoint.
+     * @param client An instance of `BrazierClient`.
+     * @param params URL paramteres.
+     * @param signal Asynchronous operation's abort signal.
+     * @returns The normalised result of the request to endpoint.
+     */
+    request: (client: BrazierClient, params: TParams, signal?: AbortSignal) => Promise<BrazierResponse<TData>>
+}
+
+export interface BrazierQueryDefinition<TParams, TData> {
+    readonly kind: "brazier-query";
+    readonly queryKey: BrazierEndpointQueryKey<TParams>;
+    readonly request: BrazierQueryDefinitionOptions<TParams, TData>["request"];
+}
+
+export function defineQuery<TParams = void, TData = unknown>(definition: BrazierQueryDefinitionOptions<TParams, TData>): BrazierQueryDefinition<TParams, TData> {
+    return Object.freeze({
+        kind: "brazier-query" as const,
+        ...definition
+    });
+}
