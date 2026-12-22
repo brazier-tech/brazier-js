@@ -2,7 +2,7 @@ import type { ReactElement, ReactNode } from "react";
 
 import type { BrazierClient } from "@brazier/client";
 
-import { BrazierClientContext } from "./context";
+import { BrazierClientContext } from "./context.js";
 
 export interface BrazierProviderProps {
     /** Configured instance of `client` to share with descendant components. */
