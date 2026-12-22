@@ -72,5 +72,4 @@ If a maintainer opens a pull request from your fork branch, please try to keep i
 
 We will review the pull request and may suggest changes or request improvements. When we open the pull request, please make sure to check ✅ ["Allow edits from maintainers"](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork) on your pull request.
 
-
 Thank you for contributing to brazier!

@@ -1,3 +1,5 @@
+// @vitest-environment jsdom
+
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { renderHook, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
@@ -11,7 +13,7 @@ import {
     useBrazierClient,
     useBrazierMutation,
     useBrazierQuery,
-} from "../src/index.js";
+} from "../packages/react/src/index.js";
 
 function makeClient(fetchMock: typeof fetch) {
     return new BrazierClient({
