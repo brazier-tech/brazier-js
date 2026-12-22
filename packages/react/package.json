@@ -1,6 +1,6 @@
 {
     "name": "@brazier/react",
-    "version": "0.1.0-alpha",
+    "version": "0.1.0-alpha.1",
     "description": "React bindings for Brazier APIs, with client context and TanStack Query-powered hooks.",
     "author": "brazier-tech",
     "type": "module",
