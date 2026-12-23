@@ -4,9 +4,17 @@ import type { BrazierClient } from "@brazier/client";
 
 import { BrazierClientContext } from "./context.js";
 
+/**
+ * Properties accepted by {@link BrazierProvider}.
+ */
 export interface BrazierProviderProps {
-    /** Configured instance of `client` to share with descendant components. */
+    /**
+     * Configured Brazier client shared with descendant components.
+     */
     client: BrazierClient;
+    /**
+     * React elements rendered inside the provider.
+     */
     children: ReactNode;
 }
 
