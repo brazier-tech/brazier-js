@@ -1,0 +1,7 @@
+packages:
+  - packages/*
+allowBuilds:
+  '@parcel/watcher': false
+  esbuild: false
+minimumReleaseAgeExclude:
+  - '@brazier/client@0.1.0-alpha'
