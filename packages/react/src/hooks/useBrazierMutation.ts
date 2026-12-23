@@ -21,9 +21,11 @@ Omit<UseMutationOptions<TData, TError, TVariables, TOnMutateResult>, "mutationFn
  * Executes a mutation using the client from context and unwraps response data.
  * @remarks Optionsal query invalidation runs after a successful mutation.
  */
+export function useBrazierMutation<TVariables, TData, TError, TOnMutateResult = unknown>(source: BrazierMutationDefinition<TVariables, TData>, endpointOptions?: BrazierMutationEndpointOptions<TData, TVariables, TError, TOnMutateResult>): UseMutationResult<TData, TError, TVariables, TOnMutateResult>
+
 export function useBrazierMutation<TVariables, TData, TError = Error, TOnMutateResult = unknown>(options: UseBrazierMutationOptions<TData, TVariables, TError, TOnMutateResult>): UseMutationResult<TData, TError, TVariables, TOnMutateResult>;
 
-export function useBrazierMutation(source: unknown, endpointOptions?: BrazierMutationEndpointOptions<unknown, unknown, Error, unknown>): UseMutationResult<any, any, any, any> {
+export function useBrazierMutation(source: unknown, endpointOptions?: unknown): UseMutationResult<any, any, any, any> {
     const client = useBrazierClient();
     const queryClient = useQueryClient();
 
@@ -32,10 +34,12 @@ export function useBrazierMutation(source: unknown, endpointOptions?: BrazierMut
     let invalidation: BrazierInvalidation<unknown, unknown> | undefined;
 
     if(isBrazierMutationDefinition(source)) {
-        request = (variables) => source.request(client, variables);
-        invalidation = endpointOptions?.invalidateQueries ?? source.invalidateQueries;
+        const castEndpointOptions = endpointOptions as BrazierMutationEndpointOptions<unknown, unknown, Error, unknown> | undefined
 
-        const { invalidateQueries: _invalidateQueries, ...rest } = endpointOptions ?? {};
+        request = (variables) => source.request(client, variables);
+        invalidation = castEndpointOptions?.invalidateQueries ?? source.invalidateQueries;
+
+        const { invalidateQueries: _invalidateQueries, ...rest } = castEndpointOptions ?? {};
 
         mutationOptions = rest;
     } else {
