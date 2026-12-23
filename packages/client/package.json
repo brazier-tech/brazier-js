@@ -27,5 +27,9 @@
         "@types/node": "^22.10.0",
         "typescript": "^5.7.3"
     },
-    "packageManager": "pnpm@12.21.0"
+    "packageManager": "pnpm@12.21.0",
+    "publishConfig": {
+        "access": "public"
+    },
+    "repository": "https://github.com/brazier-tech/brazier-js.git"
 }

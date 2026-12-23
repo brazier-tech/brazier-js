@@ -29,7 +29,7 @@
         "react": "19.3.1"
     },
     "devDependencies": {
-        "@brazier/client": "0.1.0-alpha",
+        "@brazier/client": "workspace:*",
         "@types/node": "^22.10.0",
         "react": "^19.2.0",
         "typescript": "^5.7.3"
@@ -37,5 +37,9 @@
     "packageManager": "pnpm@12.21.0",
     "dependencies": {
         "@tanstack/react-query": "^5.108.9"
-    }
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "repository": "https://github.com/brazier-tech/brazier-js.git"
 }
