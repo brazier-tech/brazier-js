@@ -184,3 +184,24 @@ describe("BrazierClient", () => {
         await expect(client.get("/slow")).rejects.toBe(abortError);
     });
 });
+
+describe("request path validation", () => {
+    it.each(["../admin", "/../admin", "%2e%2e/admin", "%..2fadmin", "..%5cadmin"])("rejects paths escaping the configured base URL: %s", async (path) => {
+        const fetchMock = vi.fn<typeof fetch>();
+        const client = makeClient(fetchMock);
+
+        await expect(client.get(path)).rejects.toThrow(TypeError);
+
+        expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it("allows ordinary relative paths", async () => {
+        const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(new Response("ok", { status: 200 }));
+
+        const client = makeClient(fetchMock);
+
+        await client.get("/users/42");
+
+        expect(String(fetchMock.mock.calls[0]?.[0])).toBe("https://example.test/api/users/42");
+    })
+})
