@@ -43,6 +43,26 @@ export function buildRequestUrl(
     const relativePath = path.replace(/^\/+/, "");
     const url = new URL(relativePath, baseUrl);
 
+    // Resolved URL is within configured baseUrl
+    if(url.origin !== baseUrl.origin || !url.pathname.startsWith(baseUrl.pathname))
+        throw new TypeError("Request paths must remain within the configured baseUrl path.");
+
+    // Prevent encoded path separators from creating ambiguous paths when decoded
+    const endpointPath = url.pathname.slice(baseUrl.pathname.length);
+
+    endpointPath.split("/").forEach((segment) => {
+        let decodedSegment: string;
+
+        try {
+            decodedSegment = decodeURIComponent(segment);
+        } catch {
+            throw new TypeError("Request paths must contain valid percent-encoding.")
+        }
+
+        if(decodedSegment === "." || decodedSegment === ".." || decodedSegment.includes("/") || decodedSegment.includes("\\"))
+            throw new TypeError("Request paths must not contain encoded path traversal or separators");
+    })
+
     if (params instanceof URLSearchParams) {
         params.forEach((value, key) => url.searchParams.append(key, value));
         return url;
