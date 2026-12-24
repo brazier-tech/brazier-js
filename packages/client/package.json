@@ -1,6 +1,6 @@
 {
     "name": "@brazier/client",
-    "version": "0.1.0-alpha",
+    "version": "1.0.0",
     "description": "A small, extensible HTTP client for brazier-powered APIs.",
     "author": "brazier-tech",
     "type": "module",
