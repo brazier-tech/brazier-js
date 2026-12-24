@@ -83,7 +83,7 @@ jobs:
           - name: Update package versions
             uses: changesets/action/version@v2
             with:
-                script: pnpm changeset version && pnpm install --no-frozen-lockfile
+                script: pnpm run changeset:version
 
     pack:
         name: Build and pack changes

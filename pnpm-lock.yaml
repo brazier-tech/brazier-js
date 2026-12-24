@@ -176,8 +176,11 @@ importers:
   .:
     devDependencies:
       '@brazier/client':
-        specifier: 0.1.0-alpha
-        version: 0.1.0-alpha
+        specifier: workspace:*
+        version: link:packages/client
+      '@changesets/changelog-github':
+        specifier: ^2.0.1
+        version: 2.0.1
       '@changesets/cli':
         specifier: ^3.2.0
         version: 3.2.0
@@ -228,14 +231,13 @@ importers:
         version: 5.9.3
 
   packages/react:
-    dependencies:
-      '@tanstack/react-query':
-        specifier: ^5.108.9
-        version: 5.108.9(@types/react@19.3.0)(react@19.3.1)
     devDependencies:
       '@brazier/client':
         specifier: workspace:*
         version: link:../client
+      '@tanstack/react-query':
+        specifier: ^5.108.9
+        version: 5.108.9(@types/react@19.3.0)(react@19.3.1)
       '@types/node':
         specifier: ^22.10.0
         version: 22.20.5
@@ -284,10 +286,6 @@ packages:
   '@bcoe/v8-coverage@0.2.3':
     resolution: {integrity: sha512-0hYQ8SB4Db5zvZB4axdMHGwEaQjkZzFjQiN9LVYvIFB2nSUHW9tYpxWriPrWDASIxiaXax83REcLxuSdnGPZtw==}
 
-  '@brazier/client@0.1.0-alpha':
-    resolution: {integrity: sha512-6uGY+fklZ3JenYXO2cpMm88LQI9cmcqpvFuDjrniz4eInhQbHmHnwhTlcDFxu4Qcl9HzTs9Athj4xd+JHlaDDQ==}
-    engines: {node: '>=18'}
-
   '@changesets/apply-release-plan@8.2.0':
     resolution: {integrity: sha512-ZtItaDXkswepcTn4U8smOs66iRvsIzqhTLAe3YmMA7rgmqr2DYsIFk83PZP8mbjGRtDQS8FQLskYwle17VLA7A==}
     engines: {node: ^22.11 || ^24 || >=26}
@@ -298,6 +296,10 @@ packages:
 
   '@changesets/changelog-git@1.0.1':
     resolution: {integrity: sha512-FdS99KzRb4fVUCeMcXcIyUCa6wkUHVyIqFEd1joVERZ+dOVHV77Aq4owRKnfb5LDJ1Ank1ZY+9b0qJG6jGHDIg==}
+    engines: {node: ^22.11 || ^24 || >=26}
+
+  '@changesets/changelog-github@2.0.1':
+    resolution: {integrity: sha512-mIHmO9iMRPcdORzrhY1ZwyQ+rPj6PxjzjjidyIhYEYepr4Sqy9cZiVpzPCd5YMywEa3XR2t7BJk5CHVmtCx/DQ==}
     engines: {node: ^22.11 || ^24 || >=26}
 
   '@changesets/cli@3.2.0':
@@ -319,6 +321,10 @@ packages:
 
   '@changesets/get-dependents-graph@3.0.1':
     resolution: {integrity: sha512-aQRU6496Fr+oqs1YuPUvCI8IxLksbsNuPCil6D3KyObYNiDh1TH9vGde3KZw+rfseLEJcmFlx6UsOcxi4ZUx2w==}
+    engines: {node: ^22.11 || ^24 || >=26}
+
+  '@changesets/get-github-info@1.0.1':
+    resolution: {integrity: sha512-ifLQCky/ZtDgZ4xCiUMjnLZSJ8xk52iIzMJbBBPlZWjr2CiTNTaTDddIVWKicrUAdWuLWL7PUw2fNa1yPwLpIg==}
     engines: {node: ^22.11 || ^24 || >=26}
 
   '@changesets/git@4.0.2':
@@ -1166,6 +1172,9 @@ packages:
     resolution: {integrity: sha512-JQUCCK+/CAGbGGx618PlFZMXH81Jtj7t73CHv9dd/zVWvxgGT2zLFRjnKb+Ng46GIwcy+f7f88qd4duqllK+WQ==}
     engines: {node: ^22.14.0 || >=24.0.0}
 
+  dataloader@2.2.3:
+    resolution: {integrity: sha512-y2krtASINtPFS1rSDjacrFgn1dcUuoREVabwlOGOe4SdxenREqwjwjElAdwvbGM7kgZz9a3KVicWR7vcz8rnzA==}
+
   debug@4.4.3:
     resolution: {integrity: sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA==}
     engines: {node: '>=6.0'}
@@ -1894,8 +1903,6 @@ snapshots:
 
   '@bcoe/v8-coverage@0.2.3': {}
 
-  '@brazier/client@0.1.0-alpha': {}
-
   '@changesets/apply-release-plan@8.2.0':
     dependencies:
       '@changesets/config': 4.1.0
@@ -1917,6 +1924,11 @@ snapshots:
 
   '@changesets/changelog-git@1.0.1':
     dependencies:
+      '@changesets/types': 7.1.0
+
+  '@changesets/changelog-github@2.0.1':
+    dependencies:
+      '@changesets/get-github-info': 1.0.1
       '@changesets/types': 7.1.0
 
   '@changesets/cli@3.2.0':
@@ -1962,6 +1974,10 @@ snapshots:
     dependencies:
       '@changesets/types': 7.1.0
       semver: 7.8.6
+
+  '@changesets/get-github-info@1.0.1':
+    dependencies:
+      dataloader: 2.2.3
 
   '@changesets/git@4.0.2':
     dependencies:
@@ -2547,6 +2563,8 @@ snapshots:
       whatwg-url: 17.3.2
     transitivePeerDependencies:
       - '@noble/hashes'
+
+  dataloader@2.2.3: {}
 
   debug@4.4.3(supports-color@7.2.0):
     dependencies:
