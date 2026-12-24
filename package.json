@@ -22,7 +22,7 @@
     "scripts": {
         "changeset:version": "changeset version && pnpm install --no-frozen-lockfile",
         "build": "pnpm --filter @brazier/client build && pnpm --filter @brazier/react build",
-        "typecheck": "pnpm --filter @brazier/client typecheck && pnpm --filter @brazier/react typecheck",
+        "typecheck": "pnpm --filter @brazier/client typecheck && pnpm --filter @brazier/client build && pnpm --filter @brazier/react typecheck",
         "test": "vitest run",
         "test:watch": "vitest watch",
         "test:coverage": "vitest run --coverage"
