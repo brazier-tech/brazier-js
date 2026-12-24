@@ -12,11 +12,17 @@ export type BrazierQueryEndpointOptions<TParams, TQueryFnData, TError = Error, T
 Omit<UseQueryOptions<TQueryFnData, TError, TData, QueryKey>, "queryKey" | "queryFn"> & 
 ([TParams] extends [void] ? {params?: TParams} : { params: TParams });
 
+type BrazierQueryEndpointArguments<TParams, TQueryFnData, TError, TData> = [TParams] extends [void]
+    ? [options?: BrazierQueryEndpointOptions<TParams, TQueryFnData, TError, TData>]
+    : [options: BrazierQueryEndpointOptions<TParams, TQueryFnData, TError, TData>];
+
 
 /**
  * Runs a query using the client from context and unwraps `BrazierResponse.data`
- * Both inline request functions and reusable `definedQuery` endpoints are supported.
+ * @remarks Both inline request functions and reusable `definedQuery` endpoints are supported.
  */
+export function useBrazierQuery<TParams, TQueryFnData, TError = Error, TData = TQueryFnData>(source: BrazierQueryDefinition<TParams, TQueryFnData>, ...args: BrazierQueryEndpointArguments<TParams, TQueryFnData, TError, TData>): UseQueryResult<TData, TError>
+
 export function useBrazierQuery<TQueryFnData, TError, TData = TQueryFnData, TQueryKey extends QueryKey = QueryKey>(options: UseBrazierQueryOptions<TQueryFnData, TError, TData, TQueryKey>): UseQueryResult<TData, TError>;
 
 export function useBrazierQuery(source: unknown,rawEndpointOptions?: unknown): UseQueryResult<any, any> {
