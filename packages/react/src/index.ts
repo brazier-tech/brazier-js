@@ -15,3 +15,5 @@ export type { BrazierMutationEndpointOptions } from './hooks/useBrazierMutation.
 
 export type { BrazierQueryFunction, UseBrazierQueryOptions, UseBrazierQueryResult } from './types/query.types.js';
 export type { BrazierInvalidation, BrazierMutationFunction, UseBrazierMutationOptions, UseBrazierMutationResult } from './types/mutation.types.js';
+
+export { BrazierClient } from '@brazier/client';
