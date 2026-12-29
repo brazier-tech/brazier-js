@@ -1,5 +1,11 @@
 # @brazier/react
 
+## 1.0.2
+
+### Patch Changes
+
+- [`86eccc1`](https://github.com/brazier-tech/brazier-js/commit/86eccc13ba63de6a945cfa74267337fbd70d7bd4) Thanks [@just1po1nt0](https://github.com/just1po1nt0)! - In this patch, a default type argument for error in useBrazierQuery was added
+
 ## 1.0.1
 
 ### Patch Changes
