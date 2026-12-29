@@ -1,5 +1,15 @@
 # @brazier/react
 
+## 1.0.1
+
+### Patch Changes
+
+- [`e6a49f2`](https://github.com/brazier-tech/brazier-js/commit/e6a49f2ce294d9b8bc28e51952a4cfb26fcaea24) Thanks [@just1po1nt0](https://github.com/just1po1nt0)! - This patch includes quality of life changes for consumers of `@brazier/react`:
+  
+  - The changelog is now separate from that of `@brazier/client`.
+  - Added an export of `BrazierClient` from `@brazier/client` to make the package usable without the need to separately install the client package.
+  - Added JSDoc to `useBrazierQuery` and `defineQuery`.
+
 ## 1.0.0
 
 ### Major Changes
