@@ -49,7 +49,7 @@ type BrazierQueryEndpointArguments<TParams, TQueryFnData, TError, TData> = [TPar
  */
 export function useBrazierQuery<TParams, TQueryFnData, TError = Error, TData = TQueryFnData>(source: BrazierQueryDefinition<TParams, TQueryFnData>, ...args: BrazierQueryEndpointArguments<TParams, TQueryFnData, TError, TData>): UseQueryResult<TData, TError>
 
-export function useBrazierQuery<TQueryFnData, TError, TData = TQueryFnData, TQueryKey extends QueryKey = QueryKey>(options: UseBrazierQueryOptions<TQueryFnData, TError, TData, TQueryKey>): UseQueryResult<TData, TError>;
+export function useBrazierQuery<TQueryFnData, TError = Error, TData = TQueryFnData, TQueryKey extends QueryKey = QueryKey>(options: UseBrazierQueryOptions<TQueryFnData, TError, TData, TQueryKey>): UseQueryResult<TData, TError>;
 
 export function useBrazierQuery(source: unknown,rawEndpointOptions?: unknown): UseQueryResult<any, any> {
     const client = useBrazierClient();
