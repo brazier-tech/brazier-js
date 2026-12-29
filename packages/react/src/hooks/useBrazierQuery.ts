@@ -46,12 +46,6 @@ type BrazierQueryEndpointArguments<TParams, TQueryFnData, TError, TData> = [TPar
  * @param options - Optional endpoint parameters and TanStack Query options.
  *
  * @returns TanStack Query result containing the unwrapped response data.
- *
- * @example
- * const query = useBrazierQuery(usersQuery, {
- *     enabled: true,
- *     staleTime: 60_000
- * });
  */
 export function useBrazierQuery<TParams, TQueryFnData, TError = Error, TData = TQueryFnData>(source: BrazierQueryDefinition<TParams, TQueryFnData>, ...args: BrazierQueryEndpointArguments<TParams, TQueryFnData, TError, TData>): UseQueryResult<TData, TError>
 

@@ -38,19 +38,6 @@ export interface BrazierQueryDefinition<TParams, TData> {
  * @param definition - Query key and request implementation.
  *
  * @returns An immutable query endpoint definition.
- *
- * @example
- * const usersQuery = defineQuery({
- *     queryKey: ["users"],
- *     request: (client) => client.get<User[]>("/users")
- * });
- *
- * @example
- * const userQuery = defineQuery({
- *     queryKey: (params: { id: number }) => ["users", params.id],
- *     request: (client, params) =>
- *         client.get<User>(`/users/${params.id}`)
- * });
  */
 export function defineQuery<TParams = void, TData = unknown>(definition: BrazierQueryDefinitionOptions<TParams, TData>): BrazierQueryDefinition<TParams, TData> {
     return Object.freeze({
