@@ -27,6 +27,18 @@ export interface BrazierQueryDefinition<TParams, TData> {
     readonly request: BrazierQueryDefinitionOptions<TParams, TData>["request"];
 }
 
+/**
+ * Creates an immutable, reusable query endpoint definition.
+ *
+ * The returned definition can be passed to {@link useBrazierQuery}. Its request function receives the configured Brazier client, endpoint parameters, and an optional cancellation signal.
+ *
+ * @typeParam TParams - Parameters required by the endpoint. Defaults to `void`.
+ * @typeParam TData - Response-body type. Defaults to `unknown`.
+ *
+ * @param definition - Query key and request implementation.
+ *
+ * @returns An immutable query endpoint definition.
+ */
 export function defineQuery<TParams = void, TData = unknown>(definition: BrazierQueryDefinitionOptions<TParams, TData>): BrazierQueryDefinition<TParams, TData> {
     return Object.freeze({
         kind: "brazier-query" as const,

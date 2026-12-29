@@ -6,7 +6,17 @@ import { useBrazierClient } from "./useBrazierClient.js";
 import type { UseBrazierQueryOptions } from "../types/query.types.js";
 
 /**
- * Query options accepted when using a reusable endpoint definition.
+ * Additional TanStack Query options accepted when executing a reusable
+ * {@link BrazierQueryDefinition}.
+ *
+ * The endpoint definition provides the query key and request function. This type exposes the remaining query configuration options, together with the parameters required by the endpoint.
+ *
+ * @typeParam TParams - Parameters accepted by the endpoint request.
+ * @typeParam TQueryFnData - Data returned by the endpoint request.
+ * @typeParam TError - Error type. Defaults to `Error`.
+ * @typeParam TData - Data exposed by the query after applying `select`.
+ *
+ * @property params - Parameters passed to the endpoint request. Optional when the endpoint does not require parameters.
  */
 export type BrazierQueryEndpointOptions<TParams, TQueryFnData, TError = Error, TData = TQueryFnData> =
 Omit<UseQueryOptions<TQueryFnData, TError, TData, QueryKey>, "queryKey" | "queryFn"> & 
@@ -18,8 +28,24 @@ type BrazierQueryEndpointArguments<TParams, TQueryFnData, TError, TData> = [TPar
 
 
 /**
- * Runs a query using the client from context and unwraps `BrazierResponse.data`
- * @remarks Both inline request functions and reusable `definedQuery` endpoints are supported.
+ * Executes a reusable query endpoint.
+ *
+ * Obtains the configured {@link BrazierClient} from {@link BrazierProvider}
+ * and invokes the endpoint's request function.
+ *
+ * The response is automatically unwrapped to expose `BrazierResponse.data`. Query configuration options such as `enabled`, `staleTime`, and `select` can be supplied as the second argument.
+ *
+ * Types are inferred from the endpoint definition.
+ *
+ * @typeParam TParams - Parameters accepted by the endpoint.
+ * @typeParam TQueryFnData - Raw response-body type.
+ * @typeParam TError - Error type. Defaults to `Error`.
+ * @typeParam TData - Data exposed by the query. Defaults to `TQueryFnData`.
+ *
+ * @param source - Reusable endpoint created with {@link defineQuery}.
+ * @param options - Optional endpoint parameters and TanStack Query options.
+ *
+ * @returns TanStack Query result containing the unwrapped response data.
  */
 export function useBrazierQuery<TParams, TQueryFnData, TError = Error, TData = TQueryFnData>(source: BrazierQueryDefinition<TParams, TQueryFnData>, ...args: BrazierQueryEndpointArguments<TParams, TQueryFnData, TError, TData>): UseQueryResult<TData, TError>
 
